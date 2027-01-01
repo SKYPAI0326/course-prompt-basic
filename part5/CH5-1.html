@@ -245,6 +245,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]{backgroun
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]::before{content:attr(data-label);float:left;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.9rem;font-weight:700;line-height:1;margin:0 12px 0 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]>h3{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:30px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}
 main:is([data-正文],:not([data-正文])) [data-kind="看到"]{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}
+main:is([data-正文],:not([data-正文])) section[data-kind="看到"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"],main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"]>:last-child,main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) [data-kind="範例"],main:is([data-正文],:not([data-正文])) blockquote{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}
@@ -393,6 +394,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collap
 .ux-sub-li.is-checked .ux-sub-box{background:var(--accent);border-color:var(--accent)}
 .ux-sub-li.is-checked .ux-sub-box::after{content:"✓"}
 .ux-check-summary{font-size:.82rem;font-weight:700;color:var(--accent-dark);margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--tint);border:1px solid var(--tint-line)}
+.ux-check-summary-block{display:inline-block;margin:4px 0 6px}
 
 /* 快捷鍵鍵帽與 Mac/Windows 強調模式 */
 kbd.ux-kbd{display:inline-block;padding:1px 6px;margin:0 2px;font-family:var(--mono);font-size:.84em;line-height:1.45;color:var(--kbd-ink);background:var(--kbd-bg);border:1px solid var(--kbd-line);border-bottom-width:2px;border-radius:4px;vertical-align:1px}
@@ -566,7 +568,6 @@ figure[data-kind="示意"] td,figure[data-kind="互動"] td{padding:12px 14px;bo
 figure[data-kind="示意"] tr:last-child td,figure[data-kind="互動"] tr:last-child td{border-bottom:none}
 figure[data-kind="示意"] td:first-child,figure[data-kind="互動"] td:first-child{font-family:'Shippori Mincho',serif;font-weight:700;white-space:nowrap;color:var(--c-a5)}
 figure[data-kind="示意"] td em,figure[data-kind="互動"] td em{font-style:normal;color:var(--c-a1);font-weight:500}
-figure[data-kind="示意"] .practice-label,figure[data-kind="互動"] .practice-label{font-size:.7rem;color:var(--c-a5);letter-spacing:2px;font-weight:700;margin-bottom:10px}
 figure[data-kind="示意"] li,figure[data-kind="互動"] li{display:flex;align-items:flex-start;gap:12px;font-size:.9rem;color:var(--c-text);line-height:1.7}
 figure[data-kind="示意"] input[type=checkbox],figure[data-kind="互動"] input[type=checkbox]{margin-top:3px;width:16px;height:16px;accent-color:var(--c-a5);flex-shrink:0;cursor:pointer}
 figure[data-kind="示意"] label,figure[data-kind="互動"] label{cursor:pointer}
@@ -614,7 +615,7 @@ figure[data-kind="示意"] .quiz-feedback.hidden,figure[data-kind="互動"] .qui
 (function(){const K='pbasic_auth',H='f9be9b95884b731054cc95fa9e6fd80b5407004a08a203effc20a9d28212a555';if(localStorage.getItem(K)==='1')sessionStorage.setItem(K,'1');if(sessionStorage.getItem(K)==='1'){var g=document.getElementById('_gate');if(g)g.style.display='none';return}async function _gc(){var v=document.getElementById('_gate-input').value,buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)),hex=Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');if(hex===H){sessionStorage.setItem(K,'1');document.getElementById('_gate').style.display='none'}else{document.getElementById('_gate-err').textContent='密碼錯誤，請再試一次'}}window._gc=_gc;document.getElementById('_gate-input').addEventListener('keydown',function(e){if(e.key==='Enter')_gc()})})()</script>
 <a href="#main" class="skip-link">跳至主要內容</a>
 <header class="topbar"><a class="logo" href="https://skypai0326.github.io/courses/index.html">弄一下工作室</a><a class="sub" href="../index.html">從「問 AI」到「交辦 AI」 六小時學會跟 A</a><span class="tag">第五章 · 5-1</span></header>
-<main data-正文="" id="main"><p data-kind="導言">PART 5
+<main data-正文="" id="main"><p data-kind="眉標">PART 5
 </p><p data-kind="導言">CH 5-1 · 20 分鐘
 
 </p><h1>三件事絕對要檢查</h1><p data-kind="導言">AI 的輸出看起來完整，不等於可以直接用。送出之前，花三分鐘過一遍三件事：事實、格式、完整性。有一件沒過，就要修。</p><figure data-kind="示意"><div class="outcomes">
@@ -629,13 +630,13 @@ figure[data-kind="示意"] .quiz-feedback.hidden,figure[data-kind="互動"] .qui
 </div></figure><p data-kind="眉標">CONCEPTS · 關鍵概念</p><h2>三件事清單</h2><p>送出前的驗收只需要問三個問題，按固定順序過一遍。</p><h3>事實驗收 第一件事</h3><p>逐一核對 AI 提到的具體資訊（數字、法規條文、人名、日期）是否來自你親自提供的背景資料。AI 自行補充的資訊不可信。</p><p>問：AI 提到的每一條法規、每一個數字，<strong>我有提供嗎</strong>？沒有提供的，一律視為 AI 自行補充，必須刪除或自行查核。</p><h3>格式驗收 第二件事</h3><p>確認 AI 的輸出結構、語氣、字數符合你在交辦單裡指定的樣子。格式不符就算內容對也不能直接送出。</p><p>問：<strong>段落順序、語氣、字數</strong>符合我指定的樣子嗎？不符合的，直接手動剪貼重排，不值得重跑 AI。</p><h3>完整性驗收 第三件事</h3><p>對照你在交辦單背景欄列的每一個要點，確認 AI 都有回應到，缺少的要補充。</p><p>問：我交辦的<strong>每一個要點</strong>，AI 都有回應嗎？逐點比對，漏掉的直接手動補入，不必重跑 AI。</p><h3>順序為什麼固定？ 操作說明</h3><p>先看事實（後果最大）、再看格式（修改成本中等）、最後看完整性（補充成本低）。格式問題若沒有事先抓事實，很容易被外觀掩蓋。</p><p>事實問題若沒在送出前抓到，公信力損失最大；格式與完整性問題通常只需要手動剪貼 1–5 分鐘就能修好。</p><p data-kind="眉標">CASE STUDY · 職場情境案例</p><h2>三種 AI 翻車場景</h2><p>以下三個案例來自職場工作者在實際情境中可能遇到的場景，分別對應三件事清單的每一件事。</p><table><tbody><tr><th>
 <p data-kind="眉標">案例 1 · 事實翻車</p>
 <p>AI 自行補上一條不存在的法規</p>
-<p>情境</p>
+<p data-kind="眉標">情境</p>
 <p>某公司客服同仁處理一件客訴案，客戶要求延長服務時段至深夜。同仁用 AI 起草婉拒回覆，背景資料裡只有「依本公司服務規定，夜間服務時間至晚上十點」，沒有貼任何具體規定條文。</p>
-<p>AI 輸出片段（問題所在）</p>
+<p data-kind="眉標">AI 輸出片段（問題所在）</p>
 <p>依據《服務管理辦法》第十四條第三項規定，本公司夜間服務時間不得逾晚間二十二時，本公司礙難同意延長服務……</p>
-<p>哪裡出了問題</p>
+<p data-kind="眉標">哪裡出了問題</p>
 <p>事實同仁沒有提供任何具體規定條文。這條「《服務管理辦法》第十四條第三項」是 AI 自行生成的，在現實中可能不存在、條次錯誤、或適用範圍與本案無關。客戶或主管查核時發現引用錯誤，公司信譽受損。</p>
-<p>正確的檢查方式</p>
+<p data-kind="眉標">正確的檢查方式</p>
 
 <ol>
 <li>看 AI 輸出裡每一個「依據○○規定○○條」的字串</li>
@@ -647,13 +648,13 @@ figure[data-kind="示意"] .quiz-feedback.hidden,figure[data-kind="互動"] .qui
 </th><td>
 <p data-kind="眉標">案例 2 · 格式翻車</p>
 <p>結論與說明位置對調</p>
-<p>情境</p>
+<p data-kind="眉標">情境</p>
 <p>同仁用 AI 起草一份內部報告，在交辦單裡指定格式「結論 → 說明 → 建議行動」，但 AI 輸出的順序是「說明 → 建議行動 → 結論」。</p>
-<p>AI 輸出片段（問題所在）</p>
+<p data-kind="眉標">AI 輸出片段（問題所在）</p>
 <p>說明：<br/>一、本案客戶○○○先生對○○賣場清潔問題提出投訴。<br/>二、經查現場，清潔頻率符合標準，惟部分角落有改善空間。<br/><br/>建議行動：請主管核示是否發函請賣場管理員加強清潔。<br/><br/>結論：客戶反映○○賣場清潔問題，請核示處理方向。</p>
-<p>哪裡出了問題</p>
+<p data-kind="眉標">哪裡出了問題</p>
 <p>格式正式文件格式為「結論 → 說明 → 建議行動」，結論必須放在最前面讓主管一眼看到要核示什麼。AI 對調了順序，直接送給主管需要退回重排。</p>
-<p>正確的檢查方式</p>
+<p data-kind="眉標">正確的檢查方式</p>
 
 <ol>
 <li>與你在交辦單「要什麼樣子」欄指定的段落順序對照</li>
@@ -664,13 +665,13 @@ figure[data-kind="示意"] .quiz-feedback.hidden,figure[data-kind="互動"] .qui
 </td></tr><tr><td>
 <p data-kind="眉標">案例 3 · 完整性翻車</p>
 <p>背景有五件事，AI 只回應了三件</p>
-<p>情境</p>
+<p data-kind="眉標">情境</p>
 <p>同仁要撰寫一份投訴案處理結果報告，在背景欄依序列了五件事：①客戶基本資料 ②客戶訴求（要求增設停車位）③公司調查過程（派員勘查兩次）④與相關部門協調結果（對方表示無法增設）⑤後續計畫（列入下年度評估）。</p>
-<p>AI 輸出片段（問題所在）</p>
+<p data-kind="眉標">AI 輸出片段（問題所在）</p>
 <p>本案客戶陳○○先生反映要求於○○路增設停車位，本公司業已將此案需求列入下年度評估，屆時再行研處。如客戶有其他疑問，歡迎來電洽詢。</p>
-<p>哪裡出了問題</p>
+<p data-kind="眉標">哪裡出了問題</p>
 <p>完整性AI 只回應了①②⑤，完全省略了③（調查過程）和④（協調結果）——而這兩件事正是「公司有認真處理」的關鍵依據。客戶看到沒有任何調查過程的說明，認為公司敷衍了事，再度來電投訴。</p>
-<p>正確的檢查方式</p>
+<p data-kind="眉標">正確的檢查方式</p>
 
 <ol>
 <li>把你在背景欄列的每一個要點，用紙筆或在文件上標記編號</li>
@@ -703,7 +704,7 @@ figure[data-kind="示意"] .quiz-feedback.hidden,figure[data-kind="互動"] .qui
 <td><em>逐點比對，漏掉的手動補入</em></td>
 </tr>
 </tbody>
-</table><p>三件事的順序建議是固定的：先看事實（有風險的），再看格式（有成本的），最後看完整性（有遺漏的）。格式問題往往只需要手動剪貼；事實問題若沒在送出前抓到，後果最大。</p><p>你現在有兩個能力：會交辦、會驗收。有了這兩個能力，你可以做更進階的事——把別人已經寫好的交辦單拆開來用。下一單元會示範怎麼把看到的現成交辦單改成符合你工作語境的版本，不必從零開始。</p><p data-kind="眉標">HANDS-ON · 動手練習</p><h2>用三件事清單驗收這份 AI 輸出</h2><p>你在處理一件客訴案，要 AI 起草回覆。你的背景資料寫了三件事：客戶訴求（要求增加清潔頻率）、公司調查結果（現況符合標準）、後續計畫（下季複查）。</p><p>AI 給了這段輸出：</p><figure data-kind="示意"><div class="scenario-quote" style="margin:0 0 20px">敬復者：客戶反映清潔問題一案，本公司高度重視環境品質，依據《環境清潔管理辦法》第七條，公共場所清潔維護係由本公司負責。本公司將持續加強巡查，如有進一步需求，歡迎來電。</div></figure><p>請你用三件事清單逐一驗收，找出每一件事有沒有問題。在下方打勾確認你已完成各項驗收：</p><figure data-kind="示意"><div class="practice-label">自我驗收清單 · SELF-CHECK</div></figure><ul>
+</table><p>三件事的順序建議是固定的：先看事實（有風險的），再看格式（有成本的），最後看完整性（有遺漏的）。格式問題往往只需要手動剪貼；事實問題若沒在送出前抓到，後果最大。</p><p>你現在有兩個能力：會交辦、會驗收。有了這兩個能力，你可以做更進階的事——把別人已經寫好的交辦單拆開來用。下一單元會示範怎麼把看到的現成交辦單改成符合你工作語境的版本，不必從零開始。</p><p data-kind="眉標">HANDS-ON · 動手練習</p><h2>用三件事清單驗收這份 AI 輸出</h2><p>你在處理一件客訴案，要 AI 起草回覆。你的背景資料寫了三件事：客戶訴求（要求增加清潔頻率）、公司調查結果（現況符合標準）、後續計畫（下季複查）。</p><p>AI 給了這段輸出：</p><figure data-kind="示意"><div class="scenario-quote" style="margin:0 0 20px">敬復者：客戶反映清潔問題一案，本公司高度重視環境品質，依據《環境清潔管理辦法》第七條，公共場所清潔維護係由本公司負責。本公司將持續加強巡查，如有進一步需求，歡迎來電。</div></figure><p>請你用三件事清單逐一驗收，找出每一件事有沒有問題。在下方打勾確認你已完成各項驗收：</p><p data-kind="眉標">自我驗收清單 · SELF-CHECK</p><ul data-kind="清單">
 <li>
 
 <strong>事實：</strong>找到 AI 自行加入的法規條文（《環境清潔管理辦法》第七條），確認此條文未由背景資料提供，標記需刪除或自行查核

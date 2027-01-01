@@ -245,6 +245,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]{backgroun
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]::before{content:attr(data-label);float:left;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.9rem;font-weight:700;line-height:1;margin:0 12px 0 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]>h3{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:30px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}
 main:is([data-正文],:not([data-正文])) [data-kind="看到"]{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}
+main:is([data-正文],:not([data-正文])) section[data-kind="看到"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"],main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"]>:last-child,main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) [data-kind="範例"],main:is([data-正文],:not([data-正文])) blockquote{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}
@@ -393,6 +394,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collap
 .ux-sub-li.is-checked .ux-sub-box{background:var(--accent);border-color:var(--accent)}
 .ux-sub-li.is-checked .ux-sub-box::after{content:"✓"}
 .ux-check-summary{font-size:.82rem;font-weight:700;color:var(--accent-dark);margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--tint);border:1px solid var(--tint-line)}
+.ux-check-summary-block{display:inline-block;margin:4px 0 6px}
 
 /* 快捷鍵鍵帽與 Mac/Windows 強調模式 */
 kbd.ux-kbd{display:inline-block;padding:1px 6px;margin:0 2px;font-family:var(--mono);font-size:.84em;line-height:1.45;color:var(--kbd-ink);background:var(--kbd-bg);border:1px solid var(--kbd-line);border-bottom-width:2px;border-radius:4px;vertical-align:1px}
@@ -573,7 +575,6 @@ figure[data-kind="示意"] .self-check,figure[data-kind="互動"] .self-check{ma
 figure[data-kind="示意"] .self-check-label,figure[data-kind="互動"] .self-check-label{font-size:.7rem;color:var(--c-a3);letter-spacing:1.5px;font-weight:700;margin-bottom:10px}
 figure[data-kind="示意"] .self-check-item,figure[data-kind="互動"] .self-check-item{display:flex;align-items:flex-start;gap:10px;font-size:.85rem;color:var(--c-text);line-height:1.7;padding:5px 0}
 figure[data-kind="示意"] .self-check-box,figure[data-kind="互動"] .self-check-box{width:16px;height:16px;border:1.5px solid var(--c-border);border-radius:3px;flex-shrink:0;margin-top:3px}
-figure[data-kind="示意"] .assets-label,figure[data-kind="互動"] .assets-label{font-size:.7rem;color:var(--c-muted);letter-spacing:1.5px;font-weight:700;margin-bottom:16px}
 figure[data-kind="示意"] .asset-group,figure[data-kind="互動"] .asset-group{margin-bottom:20px}
 figure[data-kind="示意"] .asset-group:last-child,figure[data-kind="互動"] .asset-group:last-child{margin-bottom:0}
 figure[data-kind="示意"] .asset-group-title,figure[data-kind="互動"] .asset-group-title{font-family:'Shippori Mincho',serif;font-size:.9rem;font-weight:700;color:var(--c-text);margin-bottom:8px;padding-left:10px;border-left:2px solid var(--c-a5)}
@@ -628,7 +629,7 @@ figure[data-kind="示意"] .sample-output,figure[data-kind="互動"] .sample-out
 (function(){const K='pbasic_auth',H='f9be9b95884b731054cc95fa9e6fd80b5407004a08a203effc20a9d28212a555';if(localStorage.getItem(K)==='1')sessionStorage.setItem(K,'1');if(sessionStorage.getItem(K)==='1'){var g=document.getElementById('_gate');if(g)g.style.display='none';return}async function _gc(){var v=document.getElementById('_gate-input').value,buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)),hex=Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');if(hex===H){sessionStorage.setItem(K,'1');document.getElementById('_gate').style.display='none'}else{document.getElementById('_gate-err').textContent='密碼錯誤，請再試一次'}}window._gc=_gc;document.getElementById('_gate-input').addEventListener('keydown',function(e){if(e.key==='Enter')_gc()})})()</script>
 <a href="#main" class="skip-link">跳至主要內容</a>
 <header class="topbar"><a class="logo" href="https://skypai0326.github.io/courses/index.html">弄一下工作室</a><a class="sub" href="../index.html">從「問 AI」到「交辦 AI」 六小時學會跟 A</a><span class="tag">第三章 · 3-1</span></header>
-<main data-正文="" id="main"><p data-kind="導言">Part 3
+<main data-正文="" id="main"><p data-kind="眉標">Part 3
 </p><p data-kind="導言">SECTION 3-1 · 35 分鐘
 
 </p><h1>讓回答更準的三招</h1><p data-kind="導言">四欄交辦單填好了，AI 的回答還是不太對——這三招針對「語氣跑掉」「推理不透明」「容易漏項」分別對症下藥，看情況選一招就夠。</p><figure data-kind="示意"><div class="outcomes">
@@ -637,7 +638,7 @@ figure[data-kind="示意"] .sample-output,figure[data-kind="互動"] .sample-out
 <div class="outcome-item"><div class="outcome-dot"></div><span>能根據任務特性判斷哪一招最合適</span></div>
 <div class="outcome-item"><div class="outcome-dot"></div><span>能說出每一招的最佳使用時機與不適用時機</span></div>
 </div></figure><p data-kind="眉標">HOOK 5 分鐘</p><h2>四欄填好了，還是不太對</h2><p>你已經會填四欄交辦單了。有時候填完之後 AI 給的回答還是不太對——不是四欄沒填好，而是<strong>這個任務有特殊需求，光靠四欄不夠</strong>。</p><p>這一節介紹三個可以單獨使用的加強招式。每招解決一種具體問題：回答的語氣或格式跟你要的不一樣、推理步驟你看不見所以不知道哪裡出錯、輸出結果常漏掉幾個固定要素。</p><p>三招不是同時用，而是「看情況選一招」。用對了，同一份交辦單的回答品質會明顯提升。</p><p data-kind="眉標">CONCEPTS 8 分鐘</p><h2>三招概覽</h2><p>三招的名稱在整門課程固定不變——記住這三個，後面的說明與練習都圍繞它們。</p><h3>給範例 當你說不清楚你要的風格，但你有範例可以給的時候，直接把範例貼進交辦單，AI 會比對語氣與格式照著做。</h3><p><strong>解決問題：</strong>語氣或格式跑掉</p><h3>請它一步步想 讓 AI 把推理過程說出來，而不是直接跳答案。用於你需要確認推理路徑正確、或任務涉及多條件判斷的情況。</h3><p><strong>解決問題：</strong>推理步驟不透明，結論無法驗證</p><h3>請它自我檢查 讓 AI 生成後，立刻用你給的標準自己檢查一遍，確認輸出有沒有漏掉必要項目。</h3><p><strong>解決問題：</strong>格式要求嚴格，輸出容易漏項</p><p data-kind="眉標">DEMO 15 分鐘</p><h2>三招前後對照</h2><p data-kind="導言">招式 1：給範例</p><p><strong>一句話定義</strong>：當你說不清楚你要的風格，但你有範例可以給的時候，把範例貼進交辦單讓 AI 照著做。</p><p><strong>職場情境類比</strong>：與其解釋半天你要的語氣有多「專業但友善」，不如貼一封你以前寫的客服回信（去識別化後），跟它說「照這個調性寫」。</p><table><tbody><tr><th>
-<p data-kind="範例">沒有給範例</p><p data-kind="範例">你的交辦單：
+<p data-kind="眉標">沒有給範例</p><p data-kind="範例">你的交辦單：
 你是客服主管。請幫我寫一封婉拒退款的客服回信，針對客戶反映靜音風扇噪音超出規格標示。
 
 客戶：王○○先生
@@ -658,7 +659,7 @@ AI 輸出：
 祝你愉快！
 
 客服團隊 敬上</p><p data-kind="範例">問題點：語氣過度親暱（「非常感謝你」「完全理解你的感受」），欠缺事實依據（沒有引用規格數據），婉拒理由含糊，仍需大幅改寫。</p>
-<p data-kind="範例">附上範例回信後重新問</p><p data-kind="範例">你的交辦單（在原來的後面加範例）：
+<p data-kind="眉標">附上範例回信後重新問</p><p data-kind="範例">你的交辦單（在原來的後面加範例）：
 ……（前段相同）
 
 請參考以下範例回信的語氣與段落結構撰寫，不要照抄內容，只比照格式與語氣：
@@ -696,7 +697,7 @@ AI 輸出：
             當你沒有好的範例可以給、或範例本身有問題（語氣不對、格式有瑕疵），貼進去反而讓 AI 學到錯的。範例品質決定輸出品質。
           </div></figure>
 </td></tr></tbody></table><p data-kind="導言">招式 2：請它一步步想</p><p><strong>一句話定義</strong>：讓 AI 把推理過程說出來，而不是直接跳答案。</p><p><strong>職場情境類比</strong>：就像叫新進同仁逐步說明判斷過程，才能知道哪裡想錯了——你要的不只是「答案」，而是「怎麼得出來的」。</p><table><tbody><tr><th>
-<p data-kind="範例">直接問答案</p><p data-kind="範例">你的交辦單：
+<p data-kind="眉標">直接問答案</p><p data-kind="範例">你的交辦單：
 你是客服主管。以下客服工單應由哪個部門處理，請給出結論。
 
 案由：客戶反映帳戶無法登入，已嘗試重設密碼但驗證信一直收不到。
@@ -707,7 +708,7 @@ AI 輸出：
 AI 輸出：
 
 本案請轉基礎設施部門處理。</p><p data-kind="範例">問題點：直接給結論，但看不到判斷依據。「收不到驗證信」可能是郵件伺服器問題（基礎設施）、也可能是用戶郵箱設定問題（用戶端）、或帳號設定錯誤（客服可直接處理）——你無法從這個回答判斷 AI 的推理有沒有漏掉關鍵分類條件。</p>
-<p data-kind="範例">請它一步步想</p><p data-kind="範例">你的交辦單：
+<p data-kind="眉標">請它一步步想</p><p data-kind="範例">你的交辦單：
 你是客服主管。以下客服工單應由哪個部門處理，請先列出你的判斷依據與推理步驟，再給出結論。
 
 案由：（同上）
@@ -742,7 +743,7 @@ AI 輸出：
             簡單事實查詢不需要一步步推理，強加步驟只會讓回答冗長；字數限制嚴格時也不適用，因為一步步想會增加字數。
           </div></figure>
 </td></tr></tbody></table><p data-kind="導言">招式 3：請它自我檢查</p><p><strong>一句話定義</strong>：讓 AI 生成後，立刻用你給的標準自己檢查一遍，確認輸出有沒有漏掉必要項目。</p><p><strong>職場情境類比</strong>：交稿前自己對照 checklist——你不是事後另外請人審查，而是在交辦單裡就把 checklist 附上，讓 AI 生完就自動核對。</p><table><tbody><tr><th>
-<p data-kind="範例">直接產出，沒有檢查清單</p><p data-kind="範例">你的交辦單：
+<p data-kind="眉標">直接產出，沒有檢查清單</p><p data-kind="範例">你的交辦單：
 你是產品部門專案協調員。請幫我起草一份跨部門協調會議通知。
 
 會議目的：討論 Q3 新功能上線延期，協調各部門調整計畫
@@ -760,7 +761,7 @@ AI 輸出：
 茲訂於○月○日（星期○）下午兩時，假 10F 會議室 A 召開 Q3 新功能上線協調會議，請准時出席，討論相關事項。
 
 產品部門 敬上</p><p data-kind="範例">問題點：沒有具體討論議題（只說「討論相關事項」），沒有附上會前需要準備的資料說明，也沒有要求出席者確認出席，等同只傳達了時間地點，仍需大幅補寫。</p>
-<p data-kind="範例">附上自我檢查清單</p><p data-kind="範例">你的交辦單：
+<p data-kind="眉標">附上自我檢查清單</p><p data-kind="範例">你的交辦單：
 （前段相同）
 
 產出後，請依下列三點自我確認，並在通知後方列出確認結果：
@@ -802,7 +803,7 @@ AI 輸出：
 <div class="timing-label">不適用時機</div>
             快速草稿、不需要高精確度的場合（例如先產個大綱、或非正式的備忘摘要），附加自我檢查清單只會讓輸出變長，意義不大。
           </div></figure>
-</td></tr></tbody></table><p data-kind="眉標">ASSETS</p><h2>自己跑一次：三招練習素材</h2><figure data-kind="示意"><div class="assets-label">練習素材 · 爛問法與好問法各送一次</div></figure><figure data-kind="示意"><div class="asset-group">
+</td></tr></tbody></table><p data-kind="眉標">ASSETS</p><h2>自己跑一次：三招練習素材</h2><p data-kind="眉標">練習素材 · 爛問法與好問法各送一次</p><figure data-kind="示意"><div class="asset-group">
 <div class="asset-group-title">組一：給範例 — 客服回信語氣複製</div>
 <div class="asset-item"><strong>素材：</strong>一份去識別化的客服回信（婉拒退款，語氣專業克制，約 150 字）</div>
 <div class="asset-item"><strong>任務描述：</strong>婉拒客戶靜音風扇噪音問題的退款申請</div>

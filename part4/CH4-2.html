@@ -245,6 +245,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]{backgroun
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]::before{content:attr(data-label);float:left;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.9rem;font-weight:700;line-height:1;margin:0 12px 0 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]>h3{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:30px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}
 main:is([data-正文],:not([data-正文])) [data-kind="看到"]{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}
+main:is([data-正文],:not([data-正文])) section[data-kind="看到"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"],main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"]>:last-child,main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) [data-kind="範例"],main:is([data-正文],:not([data-正文])) blockquote{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}
@@ -393,6 +394,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collap
 .ux-sub-li.is-checked .ux-sub-box{background:var(--accent);border-color:var(--accent)}
 .ux-sub-li.is-checked .ux-sub-box::after{content:"✓"}
 .ux-check-summary{font-size:.82rem;font-weight:700;color:var(--accent-dark);margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--tint);border:1px solid var(--tint-line)}
+.ux-check-summary-block{display:inline-block;margin:4px 0 6px}
 
 /* 快捷鍵鍵帽與 Mac/Windows 強調模式 */
 kbd.ux-kbd{display:inline-block;padding:1px 6px;margin:0 2px;font-family:var(--mono);font-size:.84em;line-height:1.45;color:var(--kbd-ink);background:var(--kbd-bg);border:1px solid var(--kbd-line);border-bottom-width:2px;border-radius:4px;vertical-align:1px}
@@ -616,7 +618,7 @@ figure[data-kind="示意"] .quiz-open-hint strong,figure[data-kind="互動"] .qu
 (function(){const K='pbasic_auth',H='f9be9b95884b731054cc95fa9e6fd80b5407004a08a203effc20a9d28212a555';if(localStorage.getItem(K)==='1')sessionStorage.setItem(K,'1');if(sessionStorage.getItem(K)==='1'){var g=document.getElementById('_gate');if(g)g.style.display='none';return}async function _gc(){var v=document.getElementById('_gate-input').value,buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)),hex=Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');if(hex===H){sessionStorage.setItem(K,'1');document.getElementById('_gate').style.display='none'}else{document.getElementById('_gate-err').textContent='密碼錯誤，請再試一次'}}window._gc=_gc;document.getElementById('_gate-input').addEventListener('keydown',function(e){if(e.key==='Enter')_gc()})})()</script>
 <a href="#main" class="skip-link">跳至主要內容</a>
 <header class="topbar"><a class="logo" href="https://skypai0326.github.io/courses/index.html">弄一下工作室</a><a class="sub" href="../index.html">從「問 AI」到「交辦 AI」 六小時學會跟 A</a><span class="tag">第四章 · 4-2</span></header>
-<main data-正文="" id="main"><p data-kind="導言">第四章
+<main data-正文="" id="main"><p data-kind="眉標">第四章
 </p><p data-kind="導言">CH4-2 · 20 分鐘
 
 </p><h1>三種格式模板速查</h1><p data-kind="導言">光說「正式語氣、三段式」還不夠。每種文書有自己的欄位順序，格式不對就要改稿。這一單元以三種常見正式文書為例，示範如何把格式規格整理成你可以直接貼進交辦單第四欄的語言。</p><figure data-kind="示意"><div class="outcomes">
@@ -731,7 +733,7 @@ figure[data-kind="示意"] .quiz-open-hint strong,figure[data-kind="互動"] .qu
 <div class="context-label">這一章的主要用途</div>
 <div class="context-text">當你不確定第四欄要怎麼填，翻這三種模板對照。下一單元（PRAC4）你會把今天的交辦單加入格式規格後，送進 AI 重新產出，與原版比較品質差異。</div>
 </div></figure><p data-kind="眉標">ASSETS · 本頁說明</p><h2>本頁即是速查卡</h2><p>三種格式模板（業務進度報告、會議通知、客訴回函）的欄位結構、虛構範例、與第四欄填法，全部已嵌入本頁。需要對照時直接捲動查詢，不需要額外素材。</p><p>本單元為純工具頁，無課堂練習題。練習素材在 PRAC4。閱讀完成後，請回顧自己在 CH1-2 填的交辦單，確認「要什麼樣子」欄有沒有寫到格式規格。</p><p data-kind="眉標">PITFALLS · 三個常見錯誤</p><h2>這些地方最容易卡住</h2><table><tbody><tr><th>
-<p>錯誤 1</p>
+<p data-kind="眉標">錯誤 1</p>
 <p>第四欄只寫「正式文件格式」，AI 產出的結構每次不一樣</p>
 <p>原因：「正式文件格式」是模糊指令，AI 會自行詮釋，結果不穩定，有時主旨在最後、有時漏掉建議事項。</p>
 <figure data-kind="示意"><div class="scenario-fix">
@@ -739,7 +741,7 @@ figure[data-kind="示意"] .quiz-open-hint strong,figure[data-kind="互動"] .qu
           寫出欄位名稱和順序，例如「依序為：主旨（一行）、說明（分三點）、建議事項（一行）」
         </div></figure>
 </th><td>
-<p>錯誤 2</p>
+<p data-kind="眉標">錯誤 2</p>
 <p>格式和語氣混在一起寫成一大段，AI 只跟到部分指令</p>
 <p>原因：指令太長、結構不清，AI 不知道哪條是格式、哪條是語氣、哪條是字數，容易漏掉字數限制。</p>
 <figure data-kind="示意"><div class="scenario-fix">
@@ -747,7 +749,7 @@ figure[data-kind="示意"] .quiz-open-hint strong,figure[data-kind="互動"] .qu
           格式、語氣、字數分開寫，各用一句：「格式：客訴回函四欄。語氣：正式友善。字數：200 字以內。」
         </div></figure>
 </td></tr><tr><td>
-<p>錯誤 3</p>
+<p data-kind="眉標">錯誤 3</p>
 <p>把範例裡的虛構文字直接貼給 AI，結果 AI 把範例內容抄進去</p>
 <p>原因：給範例時沒說清楚「只要格式，不要內容」，AI 會沿用範例中的文字，而非只用格式架構。</p>
 <figure data-kind="示意"><div class="scenario-fix">

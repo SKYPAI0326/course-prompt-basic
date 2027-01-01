@@ -245,6 +245,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]{backgroun
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]::before{content:attr(data-label);float:left;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.9rem;font-weight:700;line-height:1;margin:0 12px 0 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]>h3{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:30px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}
 main:is([data-正文],:not([data-正文])) [data-kind="看到"]{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}
+main:is([data-正文],:not([data-正文])) section[data-kind="看到"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"],main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"]>:last-child,main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) [data-kind="範例"],main:is([data-正文],:not([data-正文])) blockquote{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}
@@ -393,6 +394,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collap
 .ux-sub-li.is-checked .ux-sub-box{background:var(--accent);border-color:var(--accent)}
 .ux-sub-li.is-checked .ux-sub-box::after{content:"✓"}
 .ux-check-summary{font-size:.82rem;font-weight:700;color:var(--accent-dark);margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--tint);border:1px solid var(--tint-line)}
+.ux-check-summary-block{display:inline-block;margin:4px 0 6px}
 
 /* 快捷鍵鍵帽與 Mac/Windows 強調模式 */
 kbd.ux-kbd{display:inline-block;padding:1px 6px;margin:0 2px;font-family:var(--mono);font-size:.84em;line-height:1.45;color:var(--kbd-ink);background:var(--kbd-bg);border:1px solid var(--kbd-line);border-bottom-width:2px;border-radius:4px;vertical-align:1px}
@@ -550,7 +552,6 @@ figure[data-kind="示意"],figure[data-kind="互動"]{--c-bg:#f7fafc;--c-surface
 figure[data-kind="示意"] *,figure[data-kind="互動"] *,figure[data-kind="示意"] *::before,figure[data-kind="互動"] *::before,figure[data-kind="示意"] *::after,figure[data-kind="互動"] *::after{box-sizing:border-box;margin:0;padding:0}
 figure[data-kind="示意"],figure[data-kind="互動"]{font-family:'Noto Sans TC',sans-serif;color:var(--c-text);line-height:1.85;word-break:break-word}
 figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-visible,figure[data-kind="示意"] button:focus-visible,figure[data-kind="互動"] button:focus-visible,figure[data-kind="示意"] input:focus-visible,figure[data-kind="互動"] input:focus-visible,figure[data-kind="示意"] [tabindex]:focus-visible,figure[data-kind="互動"] [tabindex]:focus-visible{outline:2px solid var(--c-text);outline-offset:2px;border-radius:4px}
-figure[data-kind="示意"] .why-label,figure[data-kind="互動"] .why-label{font-size:.68rem;color:var(--c-a5);letter-spacing:1.5px;font-weight:500;margin-bottom:8px}
 figure[data-kind="示意"] .why-text,figure[data-kind="互動"] .why-text{font-size:.9rem;color:var(--c-text);line-height:1.8}
 figure[data-kind="示意"] .tool-card-head,figure[data-kind="互動"] .tool-card-head{display:flex;align-items:center;gap:14px;padding:18px 22px 14px;border-bottom:1px solid var(--c-border)}
 figure[data-kind="示意"] .tool-num,figure[data-kind="互動"] .tool-num{width:32px;height:32px;border-radius:50%;background:rgba(36,94,140,.12);border:1.5px solid var(--c-a5);display:flex;align-items:center;justify-content:center;font-family:'Shippori Mincho',serif;font-weight:700;font-size:.9rem;color:var(--c-a5);flex-shrink:0}
@@ -633,7 +634,7 @@ figure[data-kind="示意"] .table-scroll>table,figure[data-kind="互動"] .table
 (function(){const K='pbasic_auth',H='f9be9b95884b731054cc95fa9e6fd80b5407004a08a203effc20a9d28212a555';if(localStorage.getItem(K)==='1')sessionStorage.setItem(K,'1');if(sessionStorage.getItem(K)==='1'){var g=document.getElementById('_gate');if(g)g.style.display='none';return}async function _gc(){var v=document.getElementById('_gate-input').value,buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)),hex=Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');if(hex===H){sessionStorage.setItem(K,'1');document.getElementById('_gate').style.display='none'}else{document.getElementById('_gate-err').textContent='密碼錯誤，請再試一次'}}window._gc=_gc;document.getElementById('_gate-input').addEventListener('keydown',function(e){if(e.key==='Enter')_gc()})})()</script>
 <a href="#main" class="skip-link">跳至主要內容</a>
 <header class="topbar"><a class="logo" href="https://skypai0326.github.io/courses/index.html">弄一下工作室</a><a class="sub" href="../index.html">從「問 AI」到「交辦 AI」 六小時學會跟 A</a><span class="tag">第五章 · 5-4</span></header>
-<main data-正文="" id="main"><p data-kind="眉標">SECTION PRAC5 · 整合收尾</p><h1>帶回工具包</h1><p data-kind="導言">今天學的東西，打包帶走。這張工具卡整合了課程所有核心工具，從現在起每次交辦 AI 之前先看一眼，直到這些動作變成反射。</p><figure data-kind="示意"><div class="why-label">為什麼這很重要 · WHY THIS MATTERS</div></figure><figure data-kind="示意"><div class="why-text">今天學了六個小時。四欄框架、背景資料、三個技巧、輸出控制、自我檢查、借力改造——這些東西如果只停在今天的記憶裡，兩週後大概剩不了多少。這個單元不是練習，是帶走。你手上這份工具卡，從今天起是你的版本，不是通用版。</div></figure><p>TOOLKIT · 三個工具
+<main data-正文="" id="main"><p data-kind="眉標">SECTION PRAC5 · 整合收尾</p><h1>帶回工具包</h1><p data-kind="導言">今天學的東西，打包帶走。這張工具卡整合了課程所有核心工具，從現在起每次交辦 AI 之前先看一眼，直到這些動作變成反射。</p><p data-kind="眉標">為什麼這很重要 · WHY THIS MATTERS</p><figure data-kind="示意"><div class="why-text">今天學了六個小時。四欄框架、背景資料、三個技巧、輸出控制、自我檢查、借力改造——這些東西如果只停在今天的記憶裡，兩週後大概剩不了多少。這個單元不是練習，是帶走。你手上這份工具卡，從今天起是你的版本，不是通用版。</div></figure><p>TOOLKIT · 三個工具
 </p><figure data-kind="示意"><div class="tool-card-head">
 <div class="tool-num">1</div>
 <div class="tool-name">四欄交辦單（空白版）</div>
@@ -837,20 +838,17 @@ figure[data-kind="示意"] .table-scroll>table,figure[data-kind="互動"] .table
 </div>
 </div>
 </div></figure><p>PITFALLS · 常見錯誤三條
-</p><section data-kind="重點"><p>常見錯誤 01
-帶回工具卡後，第一次用時跳過「你是誰」欄
+</p><section data-kind="重點"><p><strong>常見錯誤 01</strong></p><p>帶回工具卡後，第一次用時跳過「你是誰」欄
 「你是誰」看起來像客套問題，學員覺得「AI 又不認識我，填了也沒用」。
 「你是誰」欄決定 AI 用什麼角度和用詞回答——同一件事，「你是承辦同仁」和「你是部門主管」拿到的回覆語氣完全不同。這欄等於告訴 AI 用誰的視角處理你的任務，不是自我介紹。
 
 
-常見錯誤 02
-三件事自檢做完「確認事實」就停了
+</p><p><strong>常見錯誤 02</strong></p><p>三件事自檢做完「確認事實」就停了
 事實查核是最具體的操作，做完有成就感，後兩件感覺比較主觀所以跳過。
 格式和完整性是 AI 最常出錯的地方（不是事實編造），尤其在有明確格式要求的工作情境。三件事要三件都過，只做一件不算完成。
 
 
-常見錯誤 03
-借力改造做到「改」這步就停了，沒有做「問」
+</p><p><strong>常見錯誤 03</strong></p><p>借力改造做到「改」這步就停了，沒有做「問」
 改完之後感覺「差不多了」，懶得再多送一次交辦讓 AI 問問題。
 「問」這步的作用是讓 AI 幫你發現你沒想到的背景資訊缺口。你改完的版本可能還少了某個 AI 需要但你沒想到要給的細節。請 AI 問你 3 個問題，回答完才算真正完成改造。
 
@@ -877,13 +875,13 @@ figure[data-kind="示意"] .table-scroll>table,figure[data-kind="互動"] .table
         4. 問：把改完的版本送給 AI，請它問你 3 個問題，把你沒填到的背景細節補進去，改完才算完成
       </div>
 </div>
-</div></figure><p data-kind="看到">完成驗收 · VERIFY</p><p data-kind="看到">
+</div></figure><section data-kind="看到"><p><strong>完成驗收 · VERIFY</strong></p><p data-kind="看到">
 <li>工具卡三個區塊都看過（不要只看四欄那頁）</li>
 <li>至少完成練習題第 1 題</li>
 <li>工具卡「你是誰」欄已填入自己的角色</li>
 <li>第 1 題四欄全填，無空欄</li>
 <li>第 4 題改寫版不含「不要」「避免」等否定詞</li>
-</p></main>
+</p></section></main>
 <nav class="nav" aria-label="上一節與下一節"><a href="../part5/CH5-3.html">← 上一節：把提示詞做成 你的工具</a><a class="primary" href="../index.html">這一章做完了，回到課程總目錄 →</a></nav>
 <footer class="footer"><span>弄一下工作室 · 從「問 AI」到「交辦 AI」 六小時學會跟 A</span></footer>
 <div hidden aria-hidden="true" class="legacy-stubs"><div id="prog"></div></div>

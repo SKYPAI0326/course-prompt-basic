@@ -245,6 +245,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]{backgroun
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]::before{content:attr(data-label);float:left;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.9rem;font-weight:700;line-height:1;margin:0 12px 0 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]>h3{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:30px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}
 main:is([data-正文],:not([data-正文])) [data-kind="看到"]{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}
+main:is([data-正文],:not([data-正文])) section[data-kind="看到"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"],main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"]>:last-child,main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) [data-kind="範例"],main:is([data-正文],:not([data-正文])) blockquote{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}
@@ -393,6 +394,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collap
 .ux-sub-li.is-checked .ux-sub-box{background:var(--accent);border-color:var(--accent)}
 .ux-sub-li.is-checked .ux-sub-box::after{content:"✓"}
 .ux-check-summary{font-size:.82rem;font-weight:700;color:var(--accent-dark);margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--tint);border:1px solid var(--tint-line)}
+.ux-check-summary-block{display:inline-block;margin:4px 0 6px}
 
 /* 快捷鍵鍵帽與 Mac/Windows 強調模式 */
 kbd.ux-kbd{display:inline-block;padding:1px 6px;margin:0 2px;font-family:var(--mono);font-size:.84em;line-height:1.45;color:var(--kbd-ink);background:var(--kbd-bg);border:1px solid var(--kbd-line);border-bottom-width:2px;border-radius:4px;vertical-align:1px}
@@ -585,14 +587,10 @@ figure[data-kind="示意"] .quiz-explain,figure[data-kind="互動"] .quiz-explai
 figure[data-kind="示意"] .quiz-explain.open,figure[data-kind="互動"] .quiz-explain.open{display:block}
 figure[data-kind="示意"] .quiz-btn,figure[data-kind="互動"] .quiz-btn{margin-top:12px;padding:8px 20px;background:var(--c-a5);color:#fff;border:none;border-radius:var(--radius-sm);font-size:.8rem;font-family:inherit;cursor:pointer;font-weight:500;transition:filter .15s}
 figure[data-kind="示意"] .quiz-btn:hover,figure[data-kind="互動"] .quiz-btn:hover{filter:brightness(.92)}
-figure[data-kind="示意"] .practice-label,figure[data-kind="互動"] .practice-label{font-size:.7rem;color:var(--c-a2);letter-spacing:1.5px;font-weight:700;margin-bottom:8px}
 figure[data-kind="示意"] .practice-title,figure[data-kind="互動"] .practice-title{font-family:'Shippori Mincho',serif;font-size:1.05rem;font-weight:700;color:var(--c-text);margin-bottom:12px}
 figure[data-kind="示意"] .practice-text,figure[data-kind="互動"] .practice-text{font-size:.9rem;color:var(--c-text);line-height:1.85;margin-bottom:12px}
 figure[data-kind="示意"] .practice-quote,figure[data-kind="互動"] .practice-quote{font-size:.9rem;color:var(--c-text);line-height:1.85;padding:14px 18px;background:var(--c-surface);border-left:3px solid var(--c-a2);border-radius:0 var(--radius) var(--radius) 0;margin:12px 0;font-style:italic}
-figure[data-kind="示意"] .practice-check,figure[data-kind="互動"] .practice-check{margin:14px 0;padding:14px 18px;background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--radius-sm)}
-figure[data-kind="示意"] .practice-check-label,figure[data-kind="互動"] .practice-check-label{font-size:.73rem;color:var(--c-a3);letter-spacing:1px;font-weight:700;margin-bottom:8px}
-figure[data-kind="示意"] .check-item,figure[data-kind="互動"] .check-item{display:flex;align-items:flex-start;gap:10px;font-size:.85rem;color:var(--c-text);line-height:1.65;margin-bottom:6px}
-figure[data-kind="示意"] .check-item input[type="checkbox"],figure[data-kind="互動"] .check-item input[type="checkbox"]{margin-top:3px;accent-color:var(--c-a3);flex-shrink:0}
+figure[data-kind="示意"] input[type="checkbox"],figure[data-kind="互動"] input[type="checkbox"]{margin-top:3px;accent-color:var(--c-a3);flex-shrink:0}
 @media(prefers-reduced-motion:reduce){figure[data-kind="示意"] *,figure[data-kind="互動"] *{animation:none!important}}
 figure[data-kind="示意"] .table-scroll,figure[data-kind="互動"] .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 16px}
 figure[data-kind="示意"] .table-scroll>table,figure[data-kind="互動"] .table-scroll>table{min-width:100%}</style>
@@ -624,7 +622,7 @@ figure[data-kind="示意"] .table-scroll>table,figure[data-kind="互動"] .table
 <a href="#main" class="skip-link">跳至主要內容</a>
 <header class="topbar"><a class="logo" href="https://skypai0326.github.io/courses/index.html">弄一下工作室</a><a class="sub" href="../index.html">從「問 AI」到「交辦 AI」 六小時學會跟 A</a><span class="tag">第二章 · 2-2</span></header>
 <main data-正文="" id="main"><p data-kind="導言">Part 2 · 背景資料與資安紅線
-</p><p data-kind="導言">SECTION 2-2
+</p><p data-kind="眉標">SECTION 2-2
 </p><p data-kind="導言">30 分鐘 · 概念單元
 
 </p><h1>資安紅線：<em>什麼不能貼進 AI</em></h1><p data-kind="導言">貼之前先問自己一個問題：「這段文字如果被第三方看到，有沒有問題？」六類禁止貼入的資料，加上去識別化的完整操作方式。</p><figure data-kind="示意"><div class="outcomes">
@@ -642,7 +640,7 @@ figure[data-kind="示意"] .table-scroll>table,figure[data-kind="互動"] .table
 <div class="concept-label">地端 AI 與公共 AI 的差異</div>
 <div class="concept-text">本課程以公共 AI 平台（ChatGPT、Gemini 等網頁版）為準。如果你的公司有自建的地端 AI 系統，使用限制可能不同——但這不是你自己判斷的，<strong>使用前先問 IT 同仁</strong>。</div>
 </div></figure><p data-kind="眉標">CASE STUDIES · 三個踩雷案例</p><h2>看三個真實可能發生的情境</h2><p>以下三個案例完全虛構，人名、公司名稱、案號均為示意用途。</p><table><tbody><tr><th>
-<p>案例 A</p>
+<p data-kind="眉標">案例 A</p>
 <p>在公共 AI 貼了含個資的投訴書原文</p>
 <p>情境</p>
 <p>某公司客服同仁陳○○，收到一份客戶投訴書，要求整理重點並擬回覆。投訴書原文含客戶的姓名全名、身分證字號、電話號碼、住址，以及案件編號。同仁直接將全文複製貼入 ChatGPT，請 AI 擬回覆信。</p>
@@ -673,7 +671,7 @@ figure[data-kind="示意"] .table-scroll>table,figure[data-kind="互動"] .table
           </div>
 </div></figure>
 </th><td>
-<p>案例 B</p>
+<p data-kind="眉標">案例 B</p>
 <p>貼了未公開的預算草案要 AI 幫整理</p>
 <p>情境</p>
 <p>某公司財務同仁林○○，手邊有一份下年度預算草案說明書（尚未提交董事會審議），需要整理出一份給老闆看的一頁摘要。他將整份草案 PDF 內文複製貼入 Gemini，請 AI 整理重點。</p>
@@ -695,7 +693,7 @@ figure[data-kind="示意"] .table-scroll>table,figure[data-kind="互動"] .table
           </div>
 </div></figure>
 </td></tr><tr><td>
-<p>案例 C</p>
+<p data-kind="眉標">案例 C</p>
 <p>貼了含人事異動的內部報告</p>
 <p>情境</p>
 <p>某公司人事同仁黃○○，手邊有一份主管會議紀錄草稿，其中包含三位主管職位調動的計畫（尚未正式公告）。她需要整理成一份會議決議摘要，貼入 ChatGPT 請 AI 幫忙分點條列。</p>
@@ -736,19 +734,13 @@ figure[data-kind="示意"] .table-scroll>table,figure[data-kind="互動"] .table
 </div></figure><figure data-kind="示意"><div class="concept-box">
 <div class="concept-label">一個常見誤解要澄清</div>
 <div class="concept-text">有些人認為「只是借 AI 改文字，不算外洩」。這個判斷的問題在於：你無法確認公共 AI 平台是否將輸入內容保存或用於訓練，因此法律上的責任判定不以「你的主觀意圖」為準，而以<strong>「客觀上資料進入了哪個系統」</strong>為準。</div>
-</div></figure><p data-kind="眉標">EXERCISE · 課中即時確認</p><h2>找出這段文字裡需要去識別化的地方</h2><figure data-kind="示意"><div class="practice-label">練習題</div></figure><figure data-kind="示意"><div class="practice-title">請標出以下段落中，哪些資訊貼入 AI 前需要先處理</div></figure><figure data-kind="示意"><div class="practice-quote">「收件人陳○○女士（身分證字號：A123456789，電話：0912-XXX-XXX，住址：某縣市○○區），就本公司辦理 114 年度客戶補助資格審查案（案號第 1140012345 號），依下列說明回覆：本案依○月○日主管會議決議辦理，業務負責人由現任林○○處長兼任（預計 7 月 1 日正式公告）……」</div></figure><figure data-kind="示意"><div class="practice-text">預期成果：能標出至少 5 處需要去識別化的資訊：</div></figure><figure data-kind="示意"><div class="practice-text">
+</div></figure><p data-kind="眉標">EXERCISE · 課中即時確認</p><h2>找出這段文字裡需要去識別化的地方</h2><p data-kind="眉標">練習題</p><figure data-kind="示意"><div class="practice-title">請標出以下段落中，哪些資訊貼入 AI 前需要先處理</div></figure><figure data-kind="示意"><div class="practice-quote">「收件人陳○○女士（身分證字號：A123456789，電話：0912-XXX-XXX，住址：某縣市○○區），就本公司辦理 114 年度客戶補助資格審查案（案號第 1140012345 號），依下列說明回覆：本案依○月○日主管會議決議辦理，業務負責人由現任林○○處長兼任（預計 7 月 1 日正式公告）……」</div></figure><figure data-kind="示意"><div class="practice-text">預期成果：能標出至少 5 處需要去識別化的資訊：</div></figure><figure data-kind="示意"><div class="practice-text">
 <strong>步驟 1</strong> 身分證字號（A123456789）<span aria-hidden="true">→</span> 直接刪除<br/>
 <strong>步驟 2</strong> 電話（0912-XXX-XXX）<span aria-hidden="true">→</span>「[聯絡方式已移除]」<br/>
 <strong>步驟 3</strong> 住址（某縣市○○區）<span aria-hidden="true">→</span>「[地址已移除]」<br/>
 <strong>步驟 4</strong> 案件編號（案號第 1140012345 號）<span aria-hidden="true">→</span>「案號 XXXXXX」<br/>
 <strong>步驟 5</strong> 人事異動資訊（林○○處長兼任、7 月 1 日公告）<span aria-hidden="true">→</span>「[人事資訊已移除]」或整段刪除
-      </div></figure><figure data-kind="示意"><div class="practice-check">
-<div class="practice-check-label">完成標準（自我檢核）</div>
-<label class="check-item"><input type="checkbox"/> 三件套個資（身分證、電話、住址）全部識別</label>
-<label class="check-item"><input type="checkbox"/> 案號識別</label>
-<label class="check-item"><input type="checkbox"/> 未公告人事異動識別</label>
-<label class="check-item"><input type="checkbox"/> 能說出「為什麼這五類都不能直接貼」</label>
-</div></figure><p data-kind="眉標">PITFALLS · 三個常見錯誤</p><h2>這三個錯誤很多人都會犯</h2><section data-kind="重點"><p>錯誤 1電話號碼部分遮蔽（09XX-XXXXXX）就以為完成
+      </div></figure><p><strong>完成標準（自我檢核）</strong></p><ul data-kind="清單"><li> 三件套個資（身分證、電話、住址）全部識別</li><li> 案號識別</li><li> 未公告人事異動識別</li><li> 能說出「為什麼這五類都不能直接貼」</li></ul><p data-kind="眉標">PITFALLS · 三個常見錯誤</p><h2>這三個錯誤很多人都會犯</h2><section data-kind="重點"><p>錯誤 1電話號碼部分遮蔽（09XX-XXXXXX）就以為完成
 <strong>錯誤現象：</strong>把電話號碼換成「X」（如 09XX-XXXXXX），認為這樣就完成去識別化了。
 <strong>原因：</strong>學員誤以為「只要看不出完整號碼就夠了」，但只要保留前綴（0912-、09XX-）仍可縮小範圍。
 <strong>解法：</strong>電話號碼整行刪除或替換為「[聯絡方式已移除]」，不要「部分遮蔽」。

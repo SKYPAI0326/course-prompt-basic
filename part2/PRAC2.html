@@ -245,6 +245,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]{backgroun
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]::before{content:attr(data-label);float:left;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.9rem;font-weight:700;line-height:1;margin:0 12px 0 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]>h3{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:30px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}
 main:is([data-正文],:not([data-正文])) [data-kind="看到"]{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}
+main:is([data-正文],:not([data-正文])) section[data-kind="看到"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"],main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"]>:last-child,main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) [data-kind="範例"],main:is([data-正文],:not([data-正文])) blockquote{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}
@@ -393,6 +394,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collap
 .ux-sub-li.is-checked .ux-sub-box{background:var(--accent);border-color:var(--accent)}
 .ux-sub-li.is-checked .ux-sub-box::after{content:"✓"}
 .ux-check-summary{font-size:.82rem;font-weight:700;color:var(--accent-dark);margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--tint);border:1px solid var(--tint-line)}
+.ux-check-summary-block{display:inline-block;margin:4px 0 6px}
 
 /* 快捷鍵鍵帽與 Mac/Windows 強調模式 */
 kbd.ux-kbd{display:inline-block;padding:1px 6px;margin:0 2px;font-family:var(--mono);font-size:.84em;line-height:1.45;color:var(--kbd-ink);background:var(--kbd-bg);border:1px solid var(--kbd-line);border-bottom-width:2px;border-radius:4px;vertical-align:1px}
@@ -550,7 +552,9 @@ figure[data-kind="示意"],figure[data-kind="互動"]{--c-bg:#f7fafc;--c-surface
 figure[data-kind="示意"] *,figure[data-kind="互動"] *,figure[data-kind="示意"] *::before,figure[data-kind="互動"] *::before,figure[data-kind="示意"] *::after,figure[data-kind="互動"] *::after{box-sizing:border-box;margin:0;padding:0}
 figure[data-kind="示意"],figure[data-kind="互動"]{font-family:'Noto Sans TC',sans-serif;color:var(--c-text);line-height:1.85;word-break:break-word}
 figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-visible,figure[data-kind="示意"] button:focus-visible,figure[data-kind="互動"] button:focus-visible,figure[data-kind="示意"] input:focus-visible,figure[data-kind="互動"] input:focus-visible,figure[data-kind="示意"] [tabindex]:focus-visible,figure[data-kind="互動"] [tabindex]:focus-visible{outline:2px solid var(--c-text);outline-offset:2px;border-radius:4px}
-figure[data-kind="示意"] strong,figure[data-kind="互動"] strong{color:var(--c-a5);font-weight:500}
+figure[data-kind="示意"] .meta-row,figure[data-kind="互動"] .meta-row{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+figure[data-kind="示意"] .meta-item,figure[data-kind="互動"] .meta-item{font-size:.78rem;color:var(--c-muted)}
+figure[data-kind="示意"] .meta-item strong,figure[data-kind="互動"] .meta-item strong{color:var(--c-a5);font-weight:500}
 figure[data-kind="示意"] .hook-box,figure[data-kind="互動"] .hook-box{background:rgba(36,94,140,.06);border:1px solid rgba(36,94,140,.2);border-left:4px solid var(--c-a5);border-radius:var(--radius);padding:22px 26px;font-size:.92rem;line-height:1.9;color:var(--c-text)}
 figure[data-kind="示意"] th,figure[data-kind="互動"] th{background:var(--c-surface);padding:10px 14px;text-align:left;font-weight:500;color:var(--c-text);border-bottom:2px solid var(--c-border)}
 figure[data-kind="示意"] td,figure[data-kind="互動"] td{padding:10px 14px;border-bottom:1px solid var(--c-border);color:var(--c-text);vertical-align:top;line-height:1.7}
@@ -613,22 +617,15 @@ figure[data-kind="示意"] .quiz-open strong,figure[data-kind="互動"] .quiz-op
 (function(){const K='pbasic_auth',H='f9be9b95884b731054cc95fa9e6fd80b5407004a08a203effc20a9d28212a555';if(localStorage.getItem(K)==='1')sessionStorage.setItem(K,'1');if(sessionStorage.getItem(K)==='1'){var g=document.getElementById('_gate');if(g)g.style.display='none';return}async function _gc(){var v=document.getElementById('_gate-input').value,buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)),hex=Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');if(hex===H){sessionStorage.setItem(K,'1');document.getElementById('_gate').style.display='none'}else{document.getElementById('_gate-err').textContent='密碼錯誤，請再試一次'}}window._gc=_gc;document.getElementById('_gate-input').addEventListener('keydown',function(e){if(e.key==='Enter')_gc()})})()</script>
 <a href="#main" class="skip-link">跳至主要內容</a>
 <header class="topbar"><a class="logo" href="https://skypai0326.github.io/courses/index.html">弄一下工作室</a><a class="sub" href="../index.html">從「問 AI」到「交辦 AI」 六小時學會跟 A</a><span class="tag">第二章 · 2-4</span></header>
-<main data-正文="" id="main"><p data-kind="眉標">SECTION PRAC2 · 實作練習</p><h1>會議紀錄去識別化練習</h1><p data-kind="導言">一份約 1,500 字的跨部門協調會議紀錄，裡頭預埋了五類個資陷阱。你的任務：系統化掃描、逐一替換，再整理為可以交給 AI 的行動清單。</p><p><strong>時間</strong> 25 分鐘
-<strong>前置</strong> CH2-2 貼之前先確認
-<strong>平台</strong> ChatGPT / Gemini 網頁版
-
-
-
-
-
-HOOK · 為什麼這個練習
-</p><figure data-kind="示意"><div class="hook-box">
+<main data-正文="" id="main"><p data-kind="眉標">SECTION PRAC2 · 實作練習</p><h1>會議紀錄去識別化練習</h1><p data-kind="導言">一份約 1,500 字的跨部門協調會議紀錄，裡頭預埋了五類個資陷阱。你的任務：系統化掃描、逐一替換，再整理為可以交給 AI 的行動清單。</p><figure data-kind="示意"><div class="meta-row">
+<span class="meta-item"><strong>時間</strong> 25 分鐘</span>
+<span class="meta-item"><strong>前置</strong> CH2-2 貼之前先確認</span>
+<span class="meta-item"><strong>平台</strong> ChatGPT / Gemini 網頁版</span>
+</div></figure><p data-kind="眉標">HOOK · 為什麼這個練習</p><figure data-kind="示意"><div class="hook-box">
       你剛收到一份跨部門協調會議的會議紀錄，要請 AI 幫你整理行動清單、起草追蹤函。你打開文件，全文貼進去——然後想到 CH2-2 說的話：「上面有沒有不能貼的東西？」<br/><br/>
       這份紀錄大約 1,500 字。你會怎麼掃？從哪裡開始？<br/><br/>
       這個練習的目的不是「找到」就好——而是練習用系統化的方式一次掃完，不漏掉、也不過度刪改到影響後續作業。
-    </div></figure><p>CONCEPTS · 操作前確認定義
-</p><h3>概念 1 個人識別資訊（PII）</h3><p>可用來直接或間接識別特定個人的資料，包含姓名、電話、身分證字號、地址等。</p><h3>概念 2 去識別化替換</h3><p>以「○○○」「[移除]」「某公司」等佔位符取代原始資料，使文件無法直接指向特定人或案件。</p><h3>概念 3 敏感業務資訊</h3><p>未公開的預算數字、內部案號、決策草案等，不得貼入公共 AI 平台。</p><h3>概念 4 行動清單</h3><p>從決議事項提煉的格式化追蹤清單，每條必須包含「負責人 + 事項 + 期限」三要素。</p><p>DEMO · 尋找個資的系統化順序（老師說明 30 秒）
-</p><p data-kind="導言">掃會議紀錄時，依序找這五類。找完一類、換下一類，不要跳著掃。</p><table>
+    </div></figure><p data-kind="眉標">CONCEPTS · 操作前確認定義</p><h3>概念 1 個人識別資訊（PII）</h3><p>可用來直接或間接識別特定個人的資料，包含姓名、電話、身分證字號、地址等。</p><h3>概念 2 去識別化替換</h3><p>以「○○○」「[移除]」「某公司」等佔位符取代原始資料，使文件無法直接指向特定人或案件。</p><h3>概念 3 敏感業務資訊</h3><p>未公開的預算數字、內部案號、決策草案等，不得貼入公共 AI 平台。</p><h3>概念 4 行動清單</h3><p>從決議事項提煉的格式化追蹤清單，每條必須包含「負責人 + 事項 + 期限」三要素。</p><p data-kind="眉標">DEMO · 尋找個資的系統化順序（老師說明 30 秒）</p><p data-kind="導言">掃會議紀錄時，依序找這五類。找完一類、換下一類，不要跳著掃。</p><table>
 <thead>
 <tr>
 <th>順序</th>
@@ -663,9 +660,7 @@ HOOK · 為什麼這個練習
 <td>標題、決議、附件</td>
 </tr>
 </tbody>
-</table><p data-kind="導言">找到之後，套用下方替換規則卡——<strong>每個陷阱只換一次，不要改到其他無關文字</strong>。</p><p>HANDS-ON · 動手練習（25 分鐘）
-
-</p><section data-kind="步驟" data-label="1"><h3>閱讀原文，圈出個資陷阱</h3><p>8 分鐘閱讀下方「練習素材：會議紀錄原文」，在本頁找出所有個資陷阱並記下位置與類型。對照「五類尋找清單」依序掃一次，確認五類都掃過。</p></section><section data-kind="步驟" data-label="2"><h3>依替換規則卡完成去識別化</h3><p>7 分鐘依下方「替換規則卡」，將原文中找到的陷阱逐一替換為去識別化版本，記下每個替換結果。</p></section><section data-kind="步驟" data-label="3"><h3>整理行動清單</h3><p>7 分鐘閱讀原文「決議事項」與「待辦事項」兩段，整理為行動清單。每條格式：<strong>負責單位 + 事項 + 期限</strong>，三要素缺一不可。</p></section><section data-kind="步驟" data-label="4"><h3>延伸：寫交辦單，請 AI 起草追蹤函</h3><p>延伸 3 分鐘（有餘力再做）將步驟 3 的行動清單，用四欄格式寫一份交辦單，請 AI 幫你起草跨部門追蹤函草稿。注意：交辦單的「背景資料」欄貼入的是<strong>步驟 2 已替換完成的行動清單</strong>，不是原始紀錄。</p></section><h3>替換規則卡</h3><table>
+</table><p data-kind="導言">找到之後，套用下方替換規則卡——<strong>每個陷阱只換一次，不要改到其他無關文字</strong>。</p><p data-kind="眉標">HANDS-ON · 動手練習（25 分鐘）</p><section data-kind="步驟" data-label="1"><h3>閱讀原文，圈出個資陷阱</h3><p>8 分鐘閱讀下方「練習素材：會議紀錄原文」，在本頁找出所有個資陷阱並記下位置與類型。對照「五類尋找清單」依序掃一次，確認五類都掃過。</p></section><section data-kind="步驟" data-label="2"><h3>依替換規則卡完成去識別化</h3><p>7 分鐘依下方「替換規則卡」，將原文中找到的陷阱逐一替換為去識別化版本，記下每個替換結果。</p></section><section data-kind="步驟" data-label="3"><h3>整理行動清單</h3><p>7 分鐘閱讀原文「決議事項」與「待辦事項」兩段，整理為行動清單。每條格式：<strong>負責單位 + 事項 + 期限</strong>，三要素缺一不可。</p></section><section data-kind="步驟" data-label="4"><h3>延伸：寫交辦單，請 AI 起草追蹤函</h3><p>延伸 3 分鐘（有餘力再做）將步驟 3 的行動清單，用四欄格式寫一份交辦單，請 AI 幫你起草跨部門追蹤函草稿。注意：交辦單的「背景資料」欄貼入的是<strong>步驟 2 已替換完成的行動清單</strong>，不是原始紀錄。</p></section><h3>替換規則卡</h3><table>
 <thead>
 <tr>
 <th>原始資料類型</th>
@@ -789,57 +784,55 @@ HOOK · 為什麼這個練習
 
 
 
-PITFALLS · 常見錯誤
-</p><table><tbody><tr><th>
-<p>常見錯誤 1</p>
+</p><p data-kind="眉標">PITFALLS · 常見錯誤</p><table><tbody><tr><th>
+<p data-kind="眉標">常見錯誤 1</p>
 <p>只替換名單表格，漏掉正文段落</p>
 </th><td>
 
-錯誤現象
+<p data-kind="眉標">錯誤現象</p>
 只替換「出席人員名單」欄位的姓名，忽略正文段落中再次出現的姓名（如「陳志明科長回應」「吳俊宏副主管表示」）。
 
 
-原因
+<p data-kind="眉標">原因</p>
 視覺上先掃完表格就覺得「姓名已處理」，沒有繼續掃正文段落。
 
 
-解法
+<p data-kind="眉標">解法</p>
 依段落順序從頭掃到尾，不按資料類型跳著掃；或在表格處理完後，搜尋原始姓名是否還出現在其他段落。
 
 </td></tr><tr><th>
-<p>常見錯誤 2</p>
+<p data-kind="眉標">常見錯誤 2</p>
 <p>把原文已通用化的「○○鄉」當個資陷阱移除</p>
 </th><td>
 
-錯誤現象
+<p data-kind="眉標">錯誤現象</p>
 把「候選場址 A（位於○○鄉）」的「○○」當成個資陷阱，一起移除或替換。
 
 
-原因
+<p data-kind="眉標">原因</p>
 誤以為「○○」是需要處理的真實資訊，但原文就已用「○○鄉」通用化地名。
 
 
-解法
+<p data-kind="眉標">解法</p>
 只處理「出現真實可識別資料」的位置。「○○鄉」是原文就已去識別化的地名，不是陷阱。
 
 </td></tr><tr><th>
-<p>常見錯誤 3</p>
+<p data-kind="眉標">常見錯誤 3</p>
 <p>行動清單只寫事項，漏掉負責單位或期限</p>
 </th><td>
 
-錯誤現象
+<p data-kind="眉標">錯誤現象</p>
 行動清單只寫「事項」，漏掉「負責單位」或「期限」，例如只寫「完成交通量測作業」。
 
 
-原因
+<p data-kind="眉標">原因</p>
 直接複製待辦表格的「事項」欄，沒有確認三要素都在。
 
 
-解法
+<p data-kind="眉標">解法</p>
 整理前先確認每條行動項目有三要素（負責 / 事項 / 期限），填寫時逐一核對三格都有字。
 
-</td></tr></tbody></table><p>QUIZ · 檢核題
-</p><figure data-kind="互動" data-value="part2/PRAC2.html#1"><div class="quiz-grid">
+</td></tr></tbody></table><p data-kind="眉標">QUIZ · 檢核題</p><figure data-kind="互動" data-value="part2/PRAC2.html#1"><div class="quiz-grid">
 <div class="quiz-item">
 <div class="quiz-num">Q1 · 概念驗證</div>
 <div class="quiz-q">下列哪一項屬於「必須去識別化才能貼入公共 AI 平台」的資料？</div>
